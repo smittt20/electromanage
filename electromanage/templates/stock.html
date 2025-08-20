@@ -1,0 +1,316 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Inventory Management</title>
+<link rel="stylesheet" href="stock.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    background-color: transparent;
+    color: black;
+    padding-top: 0.000003px; /* Adjust the top padding as needed */
+    padding-bottom: 0.000003px; /* Adjust the bottom padding as needed */
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-bottom: 0px;
+    margin-top: 0px;
+    margin-right: 450px;
+    margin-top: 50px;
+    margin-left: 450px;
+    text-align: center;
+    border-radius: 40px;
+}
+
+
+header .logo {
+    font-size: 50px; /* Adjust the font size as needed */
+}
+
+body {
+    background-color: #5D576B;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 100px auto; /* Adjusted margin */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Center align the boxes */
+    gap: 20px; /* Added gap between boxes */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3); /* Added shadow effect */
+    padding: 20px; /* Added padding to create space between container and shadow */
+}
+
+.box {
+    height: 30px;
+    width: 200px; /* Adjusted height */
+    margin-top: 80px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+    display: flex;
+    cursor: pointer;
+    padding: 5px 10px; /* Adjusted padding */
+    background: #fff;
+    border-radius: 30px;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.box:hover input {
+    width: 200px; /* Adjusted width */
+}
+
+.box input {
+    width: 0;
+    outline: none;
+    border: none;
+    font-weight: 500;
+    transition: 0.8s;
+    background: transparent;
+}
+
+.device {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    width: calc(33.33% - 20px); /* Adjusted width */
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.device h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.device p {
+    color: #666;
+}
+
+.actions {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 10px;
+    background-color: black;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.quantity button {
+    background-color: black;
+    color: #fff;
+    border: none;
+    margin-left: 5px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quantity span {
+    margin: 0 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+</style>
+</head>
+<body>
+  <header>
+  <h1 class="logo">Stock</a></h1> 
+</header>
+</div>
+<section class="device-actions">
+  <div class="container" id="itemList">
+    <div class="device" id="device1">
+      <h2>Monitor</h2>
+      <p>Availability: <span id="availability1" id="device1">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity1')">-</button><span id="quantity1">0</span><button onclick="increaseQuantity('quantity1')">+</button>
+    </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device1')">Delete</button>
+        <button onclick="updateAvailability('availability1')">Update Availability</button>
+        <button onclick="orderDevice('Monitor')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>CPU</h2>
+      <p>Availability: <span id="availability2" id="device2">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity2')">-</button><span id="quantity2">0</span><button onclick="increaseQuantity('quantity2')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice(device2)">Delete</button>
+        <button onclick="updateAvailability('availability2')">Update Availability</button>
+        <button onclick="orderDevice('CPU')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>Motherboard</h2>
+      <p>Availability: <span id="availability3" id="device3">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity3')">-</button><span id="quantity3">0</span><button onclick="increaseQuantity('quantity3')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device3')">Delete</button>
+        <button onclick="updateAvailability('availability3')">Update Availability</button>
+        <button onclick="orderDevice('Motherboard')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>Keyboard</h2>
+      <p>Availability: <span id="availability4" id="device4">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity4')">-</button><span id="quantity4">0</span><button onclick="increaseQuantity('quantity4')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device4')">Delete</button>
+        <button onclick="updateAvailability('availability4')">Update Availability</button>
+        <button onclick="orderDevice('Keyboard')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>RAM</h2>
+      <p>Availability: <span id="availability5" id="device5">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity5')">-</button><span id="quantity5">0</span><button onclick="increaseQuantity('quantity5')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device5')">Delete</button>
+        <button onclick="updateAvailability('availability5')">Update Availability</button>
+        <button onclick="orderDevice('RAM')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>ROM</h2>
+      <p>Availability: <span id="availability6" id="device6">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity6')">-</button><span id="quantity6">0</span><button onclick="increaseQuantity('quantity6')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device6')">Delete</button>
+        <button onclick="updateAvailability('availability6')">Update Availability</button>
+        <button onclick="orderDevice('ROM')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>Mouse</h2>
+      <p>Availability: <span id="availability7" id="device7">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity7')">-</button><span id="quantity7">0</span><button onclick="increaseQuantity('quantity7')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device7')">Delete</button>
+        <button onclick="updateAvailability('availability7')">Update Availability</button>
+        <button onclick="orderDevice('Mouse')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>Coolingfan</h2>
+      <p>Availability: <span id="availability8" id="device8">In Stock</span></p>
+      <div class="quantity">
+     <button onclick="decreaseQuantity('quantity8')">-</button><span id="quantity8">0</span><button onclick="increaseQuantity('quantity8')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device8')">Delete</button>
+        <button onclick="updateAvailability('availability8')">Update Availability</button>
+        <button onclick="orderDevice('Coolingfan')">Order</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2>Harddisk</h2>
+      <p>Availability: <span id="availability9" id="device9">In Stock</span></p>
+      <div class="quantity">
+      <button onclick="decreaseQuantity('quantity9')">-</button><span id="quantity9">0</span><button onclick="increaseQuantity('quantity9')">+</button>
+      </div>
+      <div class="actions">
+        <button onclick="deleteDevice('device9')">Delete</button>
+        <button onclick="updateAvailability('availability9')">Update Availability</button>
+        <button onclick="orderDevice('Harddisk')">Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+function deleteDevice(deviceId) {
+  var device = document.getElementById(deviceId);
+  device.remove();
+}
+
+function updateAvailability(availabilityId) {
+  var availability = document.getElementById(availabilityId);
+  if (availability.textContent === "In Stock") {
+    availability.textContent = "Out of Stock";
+  } else {
+    availability.textContent = "In Stock";
+  }
+}
+
+function orderDevice(deviceName) {
+  // Implement order functionality here, e.g., show a confirmation message
+  alert("Order placed for " + deviceName);
+}
+function increaseQuantity(quantityId) {
+  var quantity = document.getElementById(quantityId);
+  var currentQuantity = parseInt(quantity.textContent);
+  quantity.textContent = currentQuantity + 1;
+}
+
+function decreaseQuantity(quantityId) {
+  var quantity = document.getElementById(quantityId);
+  var currentQuantity = parseInt(quantity.textContent);
+  if (currentQuantity > 1) {
+    quantity.textContent = currentQuantity - 1;
+  }
+}
+function searchItems() {
+  var input, filter, items, item, title, i, txtValue;
+  input = document.getElementById('searchInput');
+  filter = input.value.toUpperCase();
+  items = document.getElementById("itemList").getElementsByClassName('item');
+  for (i = 0; i < items.length; i++) {
+    item = items[i];
+    title = item.getElementsByTagName("h3")[0];
+    txtValue = title.textContent || title.innerText;
+    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+      item.style.display = "";
+    } else {
+      item.style.display = "none";
+    }
+  }
+}
+</script>
+</body>
+</html>

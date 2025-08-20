@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Complaint Form</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- jQuery library -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+
+    <!-- Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #5D576B;
+            padding-top: 30px; /* Add space above the complaint box */
+            padding-bottom: 50px; /* Add space below the complaint box */
+        }
+
+        .feedback-form {
+            background: white;
+            margin-top: 30px; /* Adjusted spacing above the complaint box */
+            margin-bottom: 50px; /* Adjusted spacing below the complaint box */
+            padding: 30px; /* Added padding inside the complaint box */
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-image {
+            text-align: center;
+        }
+
+        .feedback-image img {
+            border-radius: 50%;
+            width: 80px;
+            transform: rotate(29deg);
+        }
+
+        .feedback-form form {
+            padding: -5%;
+        }
+
+        .feedback-form h1 {
+            margin-bottom: 60px;
+            text-align: center;
+            color: black;
+        }
+
+        .btnFeedback {
+            width: 100%;
+            border: none;
+            border-radius: 1rem;
+            padding: 12px;
+            background: black;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btnFeedback:hover {
+            background-color: #5D576B;
+        }
+
+        .feedback-form p {
+            margin-top: 10px;
+            margin-bottom: 3px;
+            color: gray;
+        }
+
+        .dropdown,
+        .dropdown1 {
+            margin-bottom: 20px;
+            position: relative; /* Added */
+        }
+
+        .dropdown::before,
+        .dropdown1::before {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border: 2px solid #333;
+            border-top: 2px solid #fff;
+            border-right: 2px solid #fff;
+            transform: rotate(-45deg);
+            transition: transform 0.5s;
+            pointer-events: none;
+        }
+
+        .dropdown.active::before,
+        .dropdown1.active::before {
+            top: calc(50% + 2px);
+            transform: rotate(-225deg);
+        }
+
+        .dropdown input,
+        .dropdown1 input {
+            width: 100%;
+            padding: 12px 40px 12px 20px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            background-color: #fff;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        .dropdown .option,
+        .dropdown1 .option {
+            position: absolute;
+            top: calc(100% + 10px);
+            width: calc(100% - 40px);
+            max-height: 150px;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .dropdown.active .option,
+        .dropdown1.active .option {
+            display: block;
+        }
+
+        .dropdown .option div,
+        .dropdown1 .option div {
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown .option div:hover,
+        .dropdown1 .option div:hover {
+            background-color: #f0f0f0;
+        }
+
+        .dropdown .option div ion-icon,
+        .dropdown1 .option div ion-icon {
+            margin-right: 10px;
+        }
+
+        /* Added CSS to align the dropdown1 properly */
+        .dropdown1 {
+            left: 0; /* Added */
+        }
+
+        /* Added CSS to give space between phone number and PC number */
+        .form-group.phone {
+            margin-bottom: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: white; /* Changed background to white */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-top: -30px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .home-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dl-color-gray-800);
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .dropdown-menu {
+            top: 100%;
+            left: 0;
+            min-width: 160px;
+            background-color: #fff;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<link rel="stylesheet" href="g.css">
+{% load static %}
+<body>
+    <header>
+        <span class="logo">ElectroManage</span>
+        <nav class="home-links">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+            <a class="nav-link" href="{% url 'inventory' %}">Inventory</a>
+            <a class="nav-link" href="{% url 'complaint' %}">Complaints</a>
+            
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    History
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="{% url 'complainthis' %}">Complaint History</a>
+                    <a class="dropdown-item" href="{% url 'orderhistory' %}">Order History</a>
+                </div>
+           
+            <a class="nav-link" href="{% url 'service' %}">Service</a>
+            <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+            <a class="nav-link" href="{% url 'vhome' %}">Logout</a>
+        </nav>
+    </header>
+    <div class="container feedback-form">
+        <div class="feedback-image">
+            <img src="#" alt="">
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h1>Complaint Form</h1>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Enter your username" required="" value="{{assist.user.username}}" readonly>                     
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="name" id="full-name" class="form-control" placeholder="Enter your name" required="" value="{{assist.user.first_name}} {{assist.user.last_name}}" readonly>                       
+                    </div>
+                    <div class="dropdown">
+                        <input type="text" name = "lab" class="textBox0" placeholder="Select your Lab" readonly>
+                        <div class="option">
+                            <div onclick="showLab('Database_Lab')"><ion-icon name="server-outline"></ion-icon>Database_Lab</div>
+                            <div onclick="showLab('Mac_Lab')"><ion-icon name="laptop-outline"></ion-icon>Mac_Lab</div>
+                            <div onclick="showLab('SL1_Lab')"><ion-icon name="analytics-outline"></ion-icon>SL1_Lab</div>
+                            <div onclick="showLab('SL2_Lab')"><ion-icon name="git-network-outline"></ion-icon>SL2_Lab</div>
+                        </div>
+                    </div>
+                    <textarea name="msg" class="form-control" placeholder="Your Message Or Suggestion" style="width: 100%; height: 150px; margin-bottom: 8px;"></textarea>
+                    <div class="form-group">
+                        <input type="submit" name="btnsubmit" class="btnFeedback" value="File Complaint" style="outline: none;">               
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <input type="text" name="TxtEmail" class="form-control" placeholder="Enter Your Email Address"  required="" value="{{assist.email}}" readonly>
+                         
+                    </div>
+                    <div class="form-group phone">
+                        <input type="text" class="form-control" placeholder="Your Phone Number"  required="" value="{{assist.contact}}" readonly>
+                    </div>
+
+                    <div class="dropdown1">       
+                        <input type="text" name="pcno" class="textBox1" placeholder="Select your PC Number" readonly>
+                        <div class="option">
+                            <div onclick="showPC('PC1')"><ion-icon name="desktop-outline"></ion-icon>PC1</div>
+                            <div onclick="showPC('PC2')"><ion-icon name="desktop-outline"></ion-icon>PC2</div>
+                            <div onclick="showPC('PC3')"><ion-icon name="desktop-outline"></ion-icon>PC3</div>
+                            <div onclick="showPC('PC4')"><ion-icon name="desktop-outline"></ion-icon>PC4</div>
+                            <div onclick="showPC('PC5')"><ion-icon name="desktop-outline"></ion-icon>PC5</div>
+                            <div onclick="showPC('PC6')"><ion-icon name="desktop-outline"></ion-icon>PC6</div>
+                            <div onclick="showPC('PC7')"><ion-icon name="desktop-outline"></ion-icon>PC7</div>
+                            <div onclick="showPC('PC8')"><ion-icon name="desktop-outline"></ion-icon>PC8</div>
+                            <div onclick="showPC('PC9')"><ion-icon name="desktop-outline"></ion-icon>PC9</div>
+                            <div onclick="showPC('PC10')"><ion-icon name="desktop-outline"></ion-icon>PC10</div>
+                            <div onclick="showPC('PC11')"><ion-icon name="desktop-outline"></ion-icon>PC11</div>
+                            <div onclick="showPC('PC12')"><ion-icon name="desktop-outline"></ion-icon>PC12</div>
+                            <div onclick="showPC('PC13')"><ion-icon name="desktop-outline"></ion-icon>PC13</div>
+                            <div onclick="showPC('PC14')"><ion-icon name="desktop-outline"></ion-icon>PC14</div>
+                            <div onclick="showPC('PC15')"><ion-icon name="desktop-outline"></ion-icon>PC15</div>
+                            <div onclick="showPC('PC16')"><ion-icon name="desktop-outline"></ion-icon>PC16</div>
+                            <div onclick="showPC('PC17')"><ion-icon name="desktop-outline"></ion-icon>PC17</div>
+                            <div onclick="showPC('PC18')"><ion-icon name="desktop-outline"></ion-icon>PC18</div>
+                            <div onclick="showPC('PC19')"><ion-icon name="desktop-outline"></ion-icon>PC19</div>
+                            <div onclick="showPC('PC20')"><ion-icon name="desktop-outline"></ion-icon>PC20</div>
+                            <div onclick="showPC('PC21')"><ion-icon name="desktop-outline"></ion-icon>PC21</div>
+                            <div onclick="showPC('PC22')"><ion-icon name="desktop-outline"></ion-icon>PC22</div>
+                            <div onclick="showPC('PC23')"><ion-icon name="desktop-outline"></ion-icon>PC23</div>
+                            <div onclick="showPC('PC24')"><ion-icon name="desktop-outline"></ion-icon>PC24</div>
+                            <div onclick="showPC('PC25')"><ion-icon name="desktop-outline"></ion-icon>PC25</div>
+                            <!-- Add more PC options as needed -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    
+    <script>
+        function showLab(anything){
+            document.querySelector('.textBox0').value = anything;
+        }
+        function showPC(anything){
+            document.querySelector('.textBox1').value = anything;
+        }
+
+        let dropdown = document.querySelector('.dropdown');
+        dropdown.onclick = function(){
+            dropdown.classList.toggle('active');
+        }
+        let dropdown1 = document.querySelector('.dropdown1');
+        dropdown1.onclick = function(){
+            dropdown1.classList.toggle('active');
+        }
+    </script>
+
+    {% if error == "no" %}
+      <script>
+        alert("Complaint Registered");
+      </script>
+    {% endif %} 
+    {% if error == "yes" %}
+      <script>
+        alert("Something Went Wrong Try Again");
+      </script>
+    {% endif %}
+</body>
+</html>

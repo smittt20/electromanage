@@ -1,0 +1,326 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELECTROMANAGE</title>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/2.0.2/css/dataTables.dataTables.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/2.0.2/css/jquery.dataTables.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/buttons/3.0.1/css/buttons.dataTables.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.1/css/bootstrap.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/buttons/1.5.2/css/buttons.bootstrap4.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.datatables.net/responsive/2.2.3/css/responsive.bootstrap4.min.css"
+/>
+
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdn.datatables.net/2.0.2/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.0.2/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.0.1/js/dataTables.buttons.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.0.1/js/buttons.dataTables.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.0.1/js/buttons.dataTables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.0.1/js/buttons.html5.min.js"></script>
+
+<style>
+  table.dataTable thead .sorting:after,
+  table.dataTable thead .sorting:before,
+  table.dataTable thead .sorting_asc:after,
+  table.dataTable thead .sorting_asc:before,
+  table.dataTable thead .sorting_asc_disabled:after,
+  table.dataTable thead .sorting_asc_disabled:before,
+  table.dataTable thead .sorting_desc:after,
+  table.dataTable thead .sorting_desc:before,
+  table.dataTable thead .sorting_desc_disabled:after,
+  table.dataTable thead .sorting_desc_disabled:before {
+    bottom: 0.5em;
+  }
+  .sidebar-title {
+  letter-spacing: 0.2em;
+  color: #aaa;
+}
+
+body {
+  background-image: linear-gradient(
+    135.9deg,
+    rgba(87, 25, 252, 1) 16.4%,
+    rgba(125, 31, 165, 1) 56.1%
+  );
+  min-height: 100vh;
+}
+
+.vertical-nav {
+  min-width: 20rem;
+  width: 20rem;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: all 0.7s;
+}
+
+.page-content {
+  width: calc(100% - 20rem); /* Adjusted calculation for proper spacing */
+  margin-left: 20rem;
+  padding: 3rem;
+  transition: all 0.7s;
+}
+
+#sidebar.active {
+  margin-left: -20rem;
+}
+
+#content.active {
+  width: 100%;
+  margin: 0;
+}
+
+.dashboard-text {
+  letter-spacing: 0.1em;
+  color: blue;
+}
+
+.nav-link {
+  font-weight: bold;
+}
+</style>
+
+<script>
+  $(document).ready(function () {
+    $("#table").DataTable();
+    $(".dataTables_length").addClass("bs-select");
+  });
+</script>
+    <!-- Font Awesome CSS -->
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"
+    />
+    <!-- Custom CSS -->
+    <link
+      rel="stylesheet"
+
+      href="{% static 'css/sidebar.css' %}"
+    />
+    <link
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+   
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+       <script>
+  $(function () {
+    $('#sidebarCollapse').on('click', function () {
+        $('#sidebar , #content').toggleClass('active');
+    });
+});
+</script>
+  </head>
+  <body>
+            <style>
+    
+          table th {
+          font-weight: bold;
+          
+  }
+
+    body {
+      font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+        'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+          table td, table th {
+    font-size: smaller;
+  }
+    }
+    @keyframes blink {
+    0% { opacity: 1; }
+    
+    50% { opacity: 0; }
+    
+    100% { opacity: 1; }
+}
+
+.status-pending {
+    color: #ff5733; /* Red */
+    animation: blink 1.2s infinite;
+}
+
+.status-accepted {
+    color: #90ee90; /* Light Green */
+}
+
+.status-donation-received {
+    color: #4682b4; /* Steel Blue */
+}
+
+.status-volunteer-allocated {
+    color:  #c933ff /* Bright Purple */
+}
+
+.status-reject {
+    color: #ff5733; /* Red */
+}
+
+.status-delivered {
+    color: #20b2aa; /* Light Sea Green */
+}
+
+.status-notdelivered {
+    color: #800000; /* Maroon */
+}
+
+
+
+
+  .rounded-square {
+    border-radius: 20px; /* Adjust the border radius to change the curvature */
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-image: linear-gradient(135.9deg, rgba(87, 25, 252, 1) 16.4%, rgba(125, 31, 165, 1) 56.1%);
+    color: #ffffff; /* Text color for hover */
+}
+
+
+  </style>
+
+
+    <!-- Vertical nav bar start -->
+    <div class="vertical-nav bg-white" id="sidebar">
+      <div class="py-4 px-3 mb-1 bg-light mb-1">
+     <p class="text-center font-weight-bold text-uppercase px-3 small dashboard-text" style="color: #007bff; text-shadow: 0 0 5px #007bff;">
+    Donation Management System
+</p>
+        <div class="media d-flex align-items-center">
+         <img
+    src="{% static 'images/admin_photo.webp' %}"
+    width="80"
+    height="80"
+    class="mr-3 rounded-square img-thumbnail shadow-sm"
+/>
+
+          <div class="media-body">
+            <h4 class="mb-0">Admin</h4>
+            <small
+              ><p class="text-muted mb-0">{{request.user.username}}</p></small
+            >
+          </div>
+        </div>
+      </div>
+      <ul class="nav flex-column bg-white">
+<li class="nav-item">
+    <a href="{% url 'adminhome' %}" class="nav-link  text-dark bg-light" >
+        <i class="fas fa-tachometer-alt fa-fw mr-3 text-black"></i> <!-- Dashboard icon -->
+        Dashboard
+    </a>
+</li>
+<li class="nav-item dropdown">
+    <a href="#" class="nav-link dropdown-toggle text-dark" id="donationManagementDropdown" data-toggle="dropdown">
+        <i class="fas fa-chart-bar fa-fw mr-3 text-black"></i> <!-- Donation Management icon -->
+        Donation Management
+    </a>
+    <div class="dropdown-menu" aria-labelledby="donationManagementDropdown">
+        <a class="dropdown-item" href="">
+            <i class="fas fa-box-open mr-2"></i> <!-- Icon for New Donation Request -->
+            New Donation Request
+        </a>
+        <a class="dropdown-item" href="">
+            <i class="fas fa-handshake mr-2"></i> <!-- Icon for Accepted Donation -->
+            Accepted Donation
+        </a>
+        <a class="dropdown-item" href="">
+            <i class="fas fa-info-circle mr-2"></i> <!-- Icon for Donation Status -->
+            Donation Status
+        </a>
+    </div>
+</li>
+
+
+<li>
+    <a href="{% url 'manageassist' %}">
+        <i class="fas fa-users-cog fa-fw mr-3 text-black"></i> <!-- Manage Volunteer icon -->
+        Manage Assistant
+    </a>
+</li>
+
+<li class="nav-item">
+    <a href="" class="nav-link text-dark bg-light">
+        <i class="fas fa-user-friends fa-fw mr-3 text-black"></i> <!-- Manage Donor icon -->
+        Manage Donor
+    </a>
+</li>
+<li class="nav-item dropdown">
+    <a href="#" class="nav-link dropdown-toggle text-dark bg-light " id="donationAreaDropdown" data-toggle="dropdown">
+        <i class="fas fa-map-marker-alt fa-fw mr-3 text-black"></i> <!-- Donation Area icon -->
+        Donation Area
+    </a>
+    <div class="dropdown-menu" aria-labelledby="donationAreaDropdown">
+        <a class="dropdown-item" href="">
+            <i class="fas fa-plus-circle mr-2"></i> <!-- Icon for Add Donation Area -->
+            Add Donation Area
+        </a>
+        <a class="dropdown-item" href="">
+            <i class="fas fa-cogs mr-2"></i> <!-- Icon for Manage Donation Area -->
+            Manage Donation Area
+        </a>
+    </div>
+</li>
+
+
+<li class="nav-item">
+    <a href="{% url 'manageassist' %}" class="nav-link text-dark bg-light">
+        <i class="fas fa-comment fa-fw mr-3 text-black"></i> <!-- Icon for Feedback History -->
+        Feedback History
+    </a>
+</li>
+
+<li class="nav-item">
+    <a href="" class="nav-link text-dark bg-light" onclick="return confirm('Do You Want to Exit')">
+        <i class="fas fa-sign-out-alt fa-fw mr-3 text-black"></i> <!-- Logout icon -->
+        Logout
+    </a>
+</li>
+
+    <!-- JavaScript -->
+    <!--Toggle Bar funtion--> 
+<script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.bootstrap4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.print.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.colVis.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.2.3/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.2.3/js/responsive.bootstrap4.min.js"></script>
+
+</html>

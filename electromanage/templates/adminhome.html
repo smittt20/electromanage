@@ -1,0 +1,131 @@
+{% extends 'adminbase.html' %}
+
+{% block main %}
+<style>
+    .container {
+        background: linear-gradient(135.9deg, rgba(87, 25, 252, 1) 16.4%, rgba(125, 31, 165, 1) 56.1%);
+        padding: 20px;
+        border-radius: 10px;
+        color: white;
+    }
+
+    .card {
+        margin-bottom: 20px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: none;
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    h2 {
+        font-family: Arial, sans-serif;
+        font-size: 24px;
+        color: #ffffff;
+        text-align: center;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .card-title {
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .card-text {
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container">
+    <h2>Admin Dashboard</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Total Volunteers</h5>
+                    <p class="card-text"><strong>{{ volunteer }}</strong></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Total Donation Areas</h5>
+                    <p class="card-text"><strong>{{ donation }}</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+           <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Total Donors</h5>
+                    <p class="card-text"><strong>{{ donor }}</strong></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Total Donations</h5>
+                    <p class="card-text"><strong>{{ total_donations }}</strong></p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <canvas id="donationChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var ctx = document.getElementById('donationChart').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Donation Delivered', 'Donation Received', 'Donation Not Received'],
+                datasets: [{
+                    label: 'Donations',
+                    data: [
+                        {{ donation_d }}, 
+                        {{ donation_r }}, 
+                        {{ donation_nr }} 
+                    ],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)', // Red color for reached donations
+                        'rgba(54, 162, 235, 0.5)', // Blue color for pending donations
+                        'rgba(75, 192, 192, 0.5)', // Green color for delivered donations
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: 'white' // Set legend label color to white
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock %}

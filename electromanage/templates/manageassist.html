@@ -1,0 +1,43 @@
+{% extends 'adminbase.html' %} 
+
+<div class="container-fluid">
+    <!-- Main content block -->
+    {% block main %}
+<div class="card shadow table-responsive-sm">
+  <div class="card-body">
+    <h5 class="p-2" style="border-bottom: 2px solid orange">
+      Manage Donor
+    </h5>
+    <div class="table-responsive">
+      <table id="table" class="table table-bordered border-primary" style="width: 100%">
+        <thead>
+          <tr class="table-primary">
+            <th><small><b>S.No.</b></small></th>
+            <th><small><b>Donor Name</b></small></th>
+            <th><small><b>Email Id</b></small></th>
+            <th><small><b>Contact Number</b></small></th>
+            <th><small><b>Registered Date</b></small></th>
+            <th><small><b>Action</b></small></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in donor %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.user.first_name }} {{ i.user.last_name }}</td>
+            <td>{{ i.user.username }}</td>
+            <td>{{ i.contact }}</td>
+            <td>{{ i.regdate }}</td>
+            <td>
+              <a href="{% url 'view_donordetail' i.id %}" class="text-primary">View Detail</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+</div>

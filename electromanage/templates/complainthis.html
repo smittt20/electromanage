@@ -1,0 +1,280 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ElectroManage</title>
+    <meta property="og:title" content="Wide Accomplished Chinchilla" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom styles -->
+    <style>
+        /* Reset style sheet code here */
+        /* Default style sheet code here */
+        html {
+            font-family: Inter;
+            font-size: 16px;
+        }
+
+        body {
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            text-transform: none;
+            letter-spacing: normal;
+            line-height: 1.15;
+            color: var(--dl-color-gray-black);
+            background-color: var(--dl-color-gray-white);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--dl-color-gray-100);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: auto; /* Push other items to the right */
+        }
+
+        .home-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dl-color-gray-800);
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .dropdown-menu {
+            top: 100%;
+            left: 0;
+            min-width: 160px;
+            background-color: #fff;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* Custom styles */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .card {
+            bcomplaint: none;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .complaint-card {
+            background-color: #5D576B; /* Change detailed box color */
+            bcomplaint-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px; /* Added margin-bottom */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .complaint-title {
+            font-size: 1.8rem;
+            color: #000; /* Change text color to black */
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            bcomplaint-bottom: 2px solid black; /* Changed bcomplaint color to black */
+        }
+
+        .complaint-details {
+            margin-top: 30px;
+        }
+
+        .complaint-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Align items to the top */
+            margin-bottom: 15px;
+        }
+
+        .complaint-info strong {
+            font-weight: bold;
+        }
+
+        .status-badge {
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            bcomplaint-radius: 20px;
+            text-transform: capitalize;
+            background-color: #000; /* Changed background color to black */
+            color: #fff;
+        }
+
+        .admin-remark-btn {
+            font-size: 0.9rem;
+            color: #007bff;
+            cursor: pointer;
+            margin-left: 10px;
+            text-decoration: underline;
+        }
+
+        .admin-remark-btn:hover {
+            color: #0056b3;
+        }
+
+        .modal-body {
+            white-space: pre-wrap;
+        }
+
+        /* Additional styling for list items */
+        ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #fff; /* Change text color to white */
+        }
+
+        /* Responsive styles */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .complaint-card {
+                padding: 15px;
+            }
+
+            .complaint-title {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            .complaint-info {
+                flex-wrap: wrap;
+            }
+
+            .complaint-info > div {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .status-badge {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .admin-remark-btn {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+<header>
+    <span class="logo">ElectroManage</span>
+    <nav class="home-links">
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'inventory' %}">Inventory</a>
+        <a class="nav-link" href="{% url 'complaint' %}">Complaints</a>
+        <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                History
+            </a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="{% url 'complainthis' %}">Complaint History</a>
+                <a class="dropdown-item" href="{% url 'orderhistory' %}">Order History</a>
+            </div>
+        </div>
+        <a class="nav-link" href="{% url 'service' %}">Service</a>
+        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+        <a class="nav-link" href="{% url 'vhome' %}">Logout</a>
+    </nav>
+</header>
+
+<div class="container mt-4">
+    <h1 class="complaint-title">Complaint History</h1>
+    <div class="complaint-details">
+        <div class="card shadow">
+            <div class="card-body">
+                {% for i in complaint %}
+                    <div class="complaint-card">
+                        <div class="complaint-info">
+                            <div>
+                                <strong>Complaint Detail:</strong> {{ i.lab }}
+                            </div>
+                            <div>
+                                <strong>Complaint Date:</strong> {{ i.date }}
+                            </div>
+                        </div>
+                        <div class="complaint-info">
+                            <div>
+                                <strong>Status:</strong>
+                                <span class="status-badge
+                                    {% if i.status == 'accept' %}badge-success
+                                    {% elif i.status == 'reject' %}badge-danger
+                                    {% elif i.status == 'complaint Received' %}badge-info
+                                    {% elif i.status == 'pending' %}badge-warning
+                                    {% elif i.status == 'Volunteer Allocated' %}badge-secondary
+                                    {% elif i.status == 'complaint Not Received' %}badge-danger
+                                    {% elif i.status == 'complaint Delivered Successfully' %}badge-success
+                                    {% endif %}
+                                ">{{ i.status }}</span>
+                            </div>
+                            <div>
+                                {% if i.adminremark %}
+                                <button type="button" class="btn btn-link admin-remark-btn" data-toggle="modal" data-target="#adminRemarkModal{{ forloop.counter }}">View Remark</button>
+                                <div class="modal fade" id="adminRemarkModal{{ forloop.counter }}" tabindex="-1" role="dialog" aria-labelledby="adminRemarkModalLabel{{ forloop.counter }}" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h6 class="modal-title text-dark" id="adminRemarkModalLabel{{ forloop.counter }}">Admin Remark</h6>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body text-dark">
+                                                {{ i.adminremark }}
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% else %}
+                                No remarks
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
